@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<!--
+  ==========================================================================
+  PÁGINA: Inicio (index.html)
+  CONTIENE: Portada con carousel, accesos rápidos, "¿Por qué elegir el colegio?", opiniones e inscripciones.
+
+  ORDEN DEL ARCHIVO: head (título, estilos) > íconos > encabezado y menú >
+  contenido principal (<main>) > pie de página > botón de WhatsApp > scripts.
+
+  OJO: el encabezado, el menú y el pie de página son IGUALES en las 4 páginas.
+  Si cambias algo ahí (texto, enlaces, número de WhatsApp), hazlo en las 4.
+  Los estilos están en css/styles.css y la lógica en js/main.js.
+  ==========================================================================
+-->
+<html lang="es" data-bs-theme="light">
+  <head>
+    <!-- HEAD: configuración de la página (codificación, título, descripción, íconos y estilos). -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Título que se ve en la pestaña del navegador. Debe ser distinto en cada página. -->
+    <title>Inicio | U.E. Ramón Darío Gutiérrez</title>
+    <!-- Descripción que muestran los buscadores como Google (SEO). -->
+    <meta name="description"
+          content="Unidad Educativa Ramón Darío Gutiérrez “C”, nivel secundario, turno tarde, fundada en 1974 en Santa Cruz de la Sierra.">
+    <!-- Ícono pequeño de la pestaña (favicon). -->
+    <link rel="icon" href="img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!--
+      Tipografías de Google Fonts: Atkinson Hyperlegible (texto), Bricolage Grotesque (títulos)
+      y Source Serif 4 (párrafos destacados).
+    -->
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:wght@600;800&amp;family=Source+Serif+4:wght@400;600&amp;display=swap"
+          rel="stylesheet">
+    <!-- Bootstrap 5: framework de estilos (grilla, botones, menú, tarjetas, carousel y modal). -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <!--
+      Estilos propios del colegio. Se cargan DESPUÉS de Bootstrap para poder personalizarlo
+      (colores en la sección 1 del archivo).
+    -->
+    <link href="css/styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Íconos reutilizables: se usan con <svg><use href="#icono-nombre"></use></svg> -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="icono-facebook" viewBox="0 0 24 24">
+        <path d="M13 22v-8h3l.5-3.5H13V8.4c0-1 .3-1.7 1.8-1.7h1.9V3.6c-.3 0-1.4-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5v2.6H7V14h2.7v8z"/>
+      </symbol>
+      <symbol id="icono-instagram" viewBox="0 0 24 24">
+        <rect x="3"
+              y="3"
+              width="18"
+              height="18"
+              rx="5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"/>
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="17.5" cy="6.5" r="1.2"/>
+      </symbol>
+      <symbol id="icono-whatsapp" viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/>
+      </symbol>
+    </svg>
+    <!--
+      Enlace "Saltar al contenido": solo aparece al navegar con teclado y ayuda a lectores de
+      pantalla (accesibilidad).
+    -->
+    <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+    <!-- ===== ENCABEZADO: barra superior y menú ===== -->
+    <header>
+      <!--
+        Franja superior con las redes sociales. Cambiar los href de Facebook e Instagram por los
+        del colegio.
+      -->
+      <div class="topbar bg-body">
+        <div class="container d-flex justify-content-end">
+          <a href="https://www.facebook.com/" aria-label="Facebook del colegio">
+            <svg aria-hidden="true">
+              <use href="#icono-facebook"></use>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/" aria-label="Instagram del colegio">
+            <svg aria-hidden="true">
+              <use href="#icono-instagram"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <!--
+        Barra de navegación principal. Se queda fija arriba al bajar (sticky-top) y se pliega en
+        móvil.
+      -->
+      <nav class="navbar navbar-expand-lg bg-body border-bottom border-top sticky-top"
+           aria-label="Principal">
+        <div class="container">
+          <!-- Escudo y nombre del colegio; al hacer clic lleva al inicio. -->
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="img/escudo.png"
+                 width="52"
+                 height="49"
+                 alt="Escudo de la Unidad Educativa Ramón Darío Gutiérrez">
+            <span>Ramón Darío Gutiérrez “C”<small class="d-block fw-normal">Nivel secundario · Turno
+              tarde</small></span>
+          </a>
+          <!-- Botón de las tres rayas: solo se ve en celular y abre/cierra el menú. -->
+          <button class="navbar-toggler"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#menu"
+                  aria-controls="menu"
+                  aria-expanded="false"
+                  aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <!--
+            Enlaces del menú. La clase "active" (y aria-current) marca la página en la que
+            estás.
+          -->
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
+              </li>
+              <!--
+                Menú desplegable "El colegio": cada enlace lleva a una sección de nosotros.html
+                mediante su #ancla.
+              -->
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle"
+                   href="#"
+                   role="button"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">El colegio</a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="nosotros.html#historia">Historia</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="nosotros.html#mision">Misión y visión</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="nosotros.html#galeria">Galería</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="servicios.html">Oferta educativa</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contacto.html">Contacto</a>
+              </li>
+              <li class="nav-item">
+                <!--
+                  Botón de modo claro/oscuro. Lo controla js/main.js (función iniciarTema) y
+                  recuerda la elección.
+                -->
+                <button id="tema"
+                        class="btn btn-outline-secondary btn-sm"
+                        type="button"
+                        aria-label="Cambiar entre modo claro y oscuro">Modo oscuro</button>
+              </li>
+              <li class="nav-item">
+                <!--
+                  Botón amarillo "Inscripciones": lleva a la sección de inscripciones de
+                  servicios.html.
+                -->
+                <a class="btn btn-warning btn-sm" href="servicios.html#inscripcion">Inscripciones</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main id="contenido">
+      <!-- ===== PORTADA: carousel principal ===== -->
+      <section id="portada"
+               class="carousel slide"
+               data-bs-ride="carousel"
+               aria-label="Portada del colegio">
+        <div class="carousel-inner">
+          <!--
+            Diapositiva 1. Para cambiar la foto: <img src="img/...">. El título es el <h1> y el
+            botón es el enlace amarillo. Se pueden agregar más diapositivas copiando un bloque
+            "carousel-item".
+          -->
+          <div class="carousel-item active">
+            <div class="hero-slide">
+              <img src="img/maraton-grupo.jpg"
+                   alt="Estudiantes con la camiseta del colegio antes de la maratón"
+                   style="object-position:center">
+              <div class="container">
+                <h1>Educación secundaria en el turno tarde, desde 1974</h1>
+                <p class="lead">Una unidad educativa fiscal de Santa Cruz de la Sierra, con
+                  educación gratuita para tus hijos.</p>
+                <div>
+                  <a class="btn btn-warning btn-lg" href="servicios.html#inscripcion">Cómo
+                    inscribirse</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--
+            Diapositiva 2 (misma estructura que la 1). Solo la primera lleva la clase "active".
+          -->
+          <div class="carousel-item">
+            <div class="hero-slide">
+              <img src="img/convivencia.jpg"
+                   alt="Estudiantes compartiendo una convivencia en el aula"
+                   style="object-position:center 65%">
+              <div class="container">
+                <h1>Una comunidad que se acompaña</h1>
+                <p class="lead">Dentro y fuera del aula: clases, deporte y convivencia.</p>
+                <div>
+                  <a class="btn btn-warning btn-lg" href="nosotros.html">Conoce el colegio</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Flechas anterior y siguiente de la portada. -->
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#portada"
+                data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#portada"
+                data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </section>
+      <!-- ===== ACCESOS RÁPIDOS ===== -->
+      <section class="container accesos" aria-label="Accesos rápidos">
+        <div class="row g-0 g-md-3">
+          <div class="col-md-4">
+            <!--
+              Tarjeta de acceso rápido: título, texto corto y enlace (la flecha). Las 3 tarjetas
+              son iguales: Oferta educativa, Inscripciones y Horario.
+            -->
+            <article class="card acceso h-100">
+              <div class="card-body d-flex justify-content-between align-items-center gap-3">
+                <div>
+                  <h2 class="h5">Oferta educativa</h2>
+                  <p class="mb-0 text-body-secondary">Nivel secundario, turno tarde</p>
+                </div>
+                <a class="stretched-link fs-3 text-decoration-none"
+                   href="servicios.html"
+                   aria-label="Ver Oferta educativa">&rarr;</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="card acceso h-100">
+              <div class="card-body d-flex justify-content-between align-items-center gap-3">
+                <div>
+                  <h2 class="h5">Inscripciones</h2>
+                  <p class="mb-0 text-body-secondary">Documentos y costo</p>
+                </div>
+                <a class="stretched-link fs-3 text-decoration-none"
+                   href="servicios.html#inscripcion"
+                   aria-label="Ver Inscripciones">&rarr;</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="card acceso h-100">
+              <div class="card-body d-flex justify-content-between align-items-center gap-3">
+                <div>
+                  <h2 class="h5">Horario</h2>
+                  <p class="mb-0 text-body-secondary">De 13:45 a 18:30</p>
+                </div>
+                <a class="stretched-link fs-3 text-decoration-none"
+                   href="servicios.html#horarios"
+                   aria-label="Ver Horario">&rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- ===== ¿POR QUÉ ELEGIR EL COLEGIO? ===== -->
+      <section class="container py-5" aria-labelledby="porque">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <!-- Título de la sección. Va a la izquierda y las fotos circulares a la derecha. -->
+            <h2 id="porque" class="display-6">¿Por qué elegir Ramón Darío Gutiérrez?</h2>
+            <a class="btn btn-outline-primary mt-2" href="nosotros.html">Conocer el colegio</a>
+          </div>
+          <div class="col-lg-8">
+            <div class="row g-3">
+              <!--
+                Foto circular con su etiqueta (hay 4: fachada, convivencia, maratón y escudo).
+                Cambiar src, alt y el texto de abajo.
+              -->
+              <div class="col-6 col-md-3 text-center">
+                <img class="circulo"
+                     src="img/fachada.jpg"
+                     width="120"
+                     height="120"
+                     loading="lazy"
+                     alt="Fachada del colegio">
+                <p class="mt-2 mb-0 small">Desde 1974</p>
+              </div>
+              <div class="col-6 col-md-3 text-center">
+                <img class="circulo"
+                     src="img/convivencia.jpg"
+                     width="120"
+                     height="120"
+                     loading="lazy"
+                     alt="Estudiantes en una convivencia">
+                <p class="mt-2 mb-0 small">Turno tarde</p>
+              </div>
+              <div class="col-6 col-md-3 text-center">
+                <img class="circulo"
+                     src="img/maraton-grupo.jpg"
+                     width="120"
+                     height="120"
+                     loading="lazy"
+                     alt="Estudiantes en la maratón">
+                <p class="mt-2 mb-0 small">Deporte y comunidad</p>
+              </div>
+              <div class="col-6 col-md-3 text-center">
+                <img class="circulo"
+                     src="img/escudo.png"
+                     width="120"
+                     height="120"
+                     loading="lazy"
+                     alt="Escudo del colegio">
+                <p class="mt-2 mb-0 small">Educación gratuita</p>
+              </div>
+            </div>
+            <!-- Párrafo grande en tipografía serif. -->
+            <p class="serif fs-4 mt-4">Somos una unidad educativa fiscal de Santa Cruz de la Sierra.
+              Desde 1974 formamos a estudiantes de secundaria en el turno tarde, con educación
+              gratuita y una comunidad que se acompaña dentro y fuera del aula.</p>
+            <!-- Dos párrafos secundarios en dos columnas (una sola en celular). -->
+            <div class="row g-4 serif text-body-secondary">
+              <div class="col-md-6">
+                <p>Trabajamos con el Modelo Educativo Sociocomunitario Productivo y la Ley 070, con
+                  una formación comunitaria, productiva e inclusiva.</p>
+              </div>
+              <div class="col-md-6">
+                <p>La convivencia, el deporte y actividades como la maratón son parte de la
+                  formación de nuestras y nuestros estudiantes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== OPINIONES DE LA COMUNIDAD E INSCRIPCIONES ===== -->
+      <section class="container py-4">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <h2 class="titulo">Voces de la comunidad</h2>
+            <!--
+              Carousel de opiniones (son EJEMPLOS: reemplazar por reales). Cada bloque
+              "carousel-item" es una opinión con su autor.
+            -->
+            <div id="testi"
+                 class="carousel slide border rounded-4"
+                 data-bs-ride="carousel"
+                 aria-label="Opiniones (ejemplos del proyecto)">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <figure class="m-0 px-4 px-md-5 py-3">
+                    <blockquote class="blockquote">Aquí encontré profesores que nos conocen por
+                      nombre y se preocupan por cómo vamos.</blockquote>
+                    <figcaption class="small text-body-secondary">Estudiante de secundaria (ejemplo)</figcaption>
+                  </figure>
+                </div>
+                <div class="carousel-item">
+                  <figure class="m-0 px-4 px-md-5 py-3">
+                    <blockquote class="blockquote">El turno tarde nos permite organizar la casa y el
+                      trabajo con la escuela de mi hijo.</blockquote>
+                    <figcaption class="small text-body-secondary">Madre de familia (ejemplo)</figcaption>
+                  </figure>
+                </div>
+                <div class="carousel-item">
+                  <figure class="m-0 px-4 px-md-5 py-3">
+                    <blockquote class="blockquote">Siempre nos informan a tiempo sobre reuniones y
+                      actividades.</blockquote>
+                    <figcaption class="small text-body-secondary">Padre de familia (ejemplo)</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <button class="carousel-control-prev"
+                      type="button"
+                      data-bs-target="#testi"
+                      data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+              </button>
+              <button class="carousel-control-next"
+                      type="button"
+                      data-bs-target="#testi"
+                      data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+              </button>
+            </div>
+          </div>
+          <!-- Tarjeta lateral de inscripciones (<aside> = contenido relacionado). -->
+          <aside class="col-lg-4">
+            <div class="card border-warning h-100">
+              <div class="card-body">
+                <h2 class="h5">Inscripciones</h2>
+                <p>Colegio fiscal, educación gratuita. Consulta los documentos que necesitas para
+                  inscribirte en el nivel secundario, turno tarde.</p>
+                <a class="btn btn-warning" href="servicios.html#inscripcion">Ver requisitos</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <!-- ===== PIE DE PÁGINA ===== -->
+    <footer class="pie py-4 mt-5">
+      <!--
+        Texto de derechos y crédito del desarrollador. El año lo escribe js/main.js
+        automáticamente.
+      -->
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <p class="mb-0">&copy; <span id="anio">2026</span> Unidad Educativa Ramón Darío Gutiérrez
+          “C” · Nivel Secundario, turno tarde · Santa Cruz de la Sierra</p>
+        <p class="mb-0">Sitio desarrollado por Yamat Tech</p>
+      </div>
+    </footer>
+    <!--
+      Botón verde flotante de WhatsApp (esquina inferior derecha). Cambiar el número en el href:
+      591 + número, sin espacios.
+    -->
+    <a class="wa-flotante" href="https://wa.me/59170000000" aria-label="Escribir por WhatsApp">
+      <svg aria-hidden="true">
+        <use href="#icono-whatsapp"></use>
+      </svg>
+    </a>
+    <!--
+      SCRIPTS: Bootstrap (hace funcionar el menú, el carousel y el modal) y después el
+      JavaScript propio.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript propio del colegio: modo oscuro, año del pie y formulario de contacto. -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
