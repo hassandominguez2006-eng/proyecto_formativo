@@ -1,0 +1,338 @@
+/* ==========================================================================
+   Unidad Educativa Ramón Darío Gutiérrez "C" - estilos propios
+   Se cargan después de Bootstrap 5.3 y personalizan sus variables.
+
+   Contenido
+   1. Variables (paleta y personalización de Bootstrap)
+   2. Base y tipografía
+   3. Accesibilidad
+   4. Botones
+   5. Barra superior y navegación
+   6. Portada (carousel)
+   7. Accesos rápidos
+   8. Contenido: títulos, galería y textos
+   9. Botón flotante de WhatsApp
+   10. Pie de página
+   11. Animaciones
+   12. Responsive
+   ========================================================================== */
+
+
+/* 1. VARIABLES
+   -------------------------------------------------------------------------- */
+:root {
+  /* PALETA DEL COLEGIO: para cambiar los colores del sitio, edita estos 4 valores.
+     --azul es el color principal (portada, botones); --amarillo, el acento. */
+  --azul: #16407f;
+  --amarillo: #f7c600;
+  --azul-oscuro: #0e2a57;
+  --fondo: #f1f6fd;
+
+  /* Variables de Bootstrap sobrescritas: así Bootstrap usa la paleta del colegio.
+     Los números de --bs-primary-rgb son el mismo azul escrito como R, G, B. */
+  --bs-primary: var(--azul);
+  --bs-primary-rgb: 22, 64, 127;
+  --bs-link-color: var(--azul);
+  --bs-link-hover-color: var(--azul-oscuro);
+  --bs-body-font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --bs-body-bg: #fff;
+}
+
+/* Modo oscuro: Bootstrap lo activa con data-bs-theme="dark" en <html>
+   (lo cambia el botón del menú desde js/main.js). Aquí se aclaran los colores. */
+[data-bs-theme="dark"] {
+  --bs-primary: #7aa8e6;
+  --bs-primary-rgb: 122, 168, 230;
+  --bs-link-color: #8db7f0;
+  --bs-body-bg: #0f1823;
+  --fondo: #13202f;
+}
+
+
+/* 2. BASE Y TIPOGRAFÍA
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+.navbar-brand {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.blockquote {
+  font-size: 1.1rem;
+}
+
+.serif {
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+
+/* 3. ACCESIBILIDAD
+   -------------------------------------------------------------------------- */
+html {
+  scroll-padding-top: 90px; /* evita que el menú fijo tape los títulos al saltar a un ancla */
+}
+
+a:focus-visible,
+button:focus-visible,
+.form-control:focus {
+  outline: 3px solid var(--azul-oscuro);
+  outline-offset: 2px;
+}
+
+
+/* 4. BOTONES
+   -------------------------------------------------------------------------- */
+.btn-primary {
+  --bs-btn-bg: var(--azul);
+  --bs-btn-border-color: var(--azul);
+  --bs-btn-hover-bg: var(--azul-oscuro);
+  --bs-btn-hover-border-color: var(--azul-oscuro);
+  --bs-btn-active-bg: var(--azul-oscuro);
+}
+
+[data-bs-theme="dark"] .btn-primary {
+  --bs-btn-color: #0f1823;
+}
+
+
+/* 5. BARRA SUPERIOR Y NAVEGACIÓN
+   -------------------------------------------------------------------------- */
+.topbar {
+  font-size: 0.85rem;
+}
+
+.topbar a {
+  display: inline-flex;
+  padding: 0.35rem 0.6rem;
+  color: var(--bs-body-color);
+}
+
+.topbar svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.navbar-brand {
+  color: var(--bs-primary) !important;
+  line-height: 1.15;
+}
+
+.navbar-brand small {
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+}
+
+
+/* 6. PORTADA (CAROUSEL)
+   -------------------------------------------------------------------------- */
+.hero-slide {
+  position: relative;
+  display: flex;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--azul);
+  color: #fff;
+}
+
+/* La foto ocupa el lado derecho y se funde con el azul (máscara de degradado).
+   Para cambiar la foto de una diapositiva se edita el <img> en index.html. */
+.hero-slide img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 38%);
+  mask-image: linear-gradient(to right, transparent, #000 38%);
+}
+
+.hero-slide .container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  padding-block: 3rem 6rem;
+  animation: entrada 0.7s ease-out both;
+}
+
+.hero-slide h1 {
+  max-width: 14ch;
+  color: #fff;
+}
+
+.hero-slide .lead {
+  max-width: 32ch;
+  color: #fff;
+}
+
+
+/* 7. ACCESOS RÁPIDOS
+   -------------------------------------------------------------------------- */
+/* Contenedor de las 3 tarjetas; el margen negativo las monta sobre la portada */
+.accesos {
+  position: relative;
+  z-index: 2;
+  margin-top: -56px; /* se monta sobre la portada */
+}
+
+.acceso {
+  border: 0;
+  border-bottom: 6px solid var(--azul);
+  border-radius: 0.25rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.accesos .col-md-4:nth-child(2) .acceso {
+  border-bottom-color: var(--amarillo);
+}
+
+.accesos .col-md-4:nth-child(3) .acceso {
+  border-bottom-color: var(--azul-oscuro);
+}
+
+.acceso:hover h2 {
+  text-decoration: underline;
+}
+
+
+/* 8. CONTENIDO: TÍTULOS, GALERÍA Y TEXTOS
+   -------------------------------------------------------------------------- */
+/* Título de sección con barra amarilla a la izquierda */
+.titulo {
+  position: relative;
+  margin-bottom: 1rem;
+  padding-left: 0.8rem;
+  font-size: 1.5rem;
+}
+
+.titulo::before {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  bottom: 0.2em;
+  left: 0;
+  width: 5px;
+  border-radius: 3px;
+  background: var(--amarillo);
+}
+
+/* Fotos circulares de "¿Por qué elegir...?" */
+.circulo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+}
+
+/* Galería de fotos */
+.galeria {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+
+.galeria:hover {
+  transform: scale(1.03);
+}
+
+
+/* 9. BOTÓN FLOTANTE DE WHATSAPP
+   -------------------------------------------------------------------------- */
+.wa-flotante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1030;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.wa-flotante svg {
+  width: 30px;
+  height: 30px;
+  fill: #fff;
+}
+
+
+/* 10. PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+  border-top: 1px solid var(--bs-border-color);
+  background: var(--fondo);
+}
+
+
+/* 11. ANIMACIONES
+   -------------------------------------------------------------------------- */
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Quien prefiere menos movimiento no ve animaciones */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* 12. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .hero-slide {
+    min-height: 460px;
+  }
+
+  .hero-slide img {
+    width: 100%;
+    opacity: 0.4;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .accesos {
+    margin-top: -32px;
+  }
+
+  .accesos .row {
+    row-gap: 0.75rem;
+  }
+
+  .titulo {
+    font-size: 1.3rem;
+  }
+}
