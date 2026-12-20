@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!--
+  ==========================================================================
+  PÁGINA: Nosotros (nosotros.html) - sitio de Yamat Tech
+  CONTIENE: Quiénes somos, misión, visión y equipo (Hassan e Iván).
+
+  ORDEN DEL ARCHIVO: head (título, estilos) > encabezado y menú > contenido
+  principal (<main>) > pie de página > scripts.
+
+  OJO: el menú y el pie de página son IGUALES en las 4 páginas. Si cambias algo
+  ahí (enlaces, texto, número de WhatsApp), hazlo en las 4.
+  Los estilos están en css/styles.css y la lógica en js/main.js.
+  ==========================================================================
+-->
+<html lang="es" data-bs-theme="dark">
+  <head>
+    <!-- HEAD: configuración de la página (codificación, título, descripción, íconos y estilos). -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Título de la pestaña del navegador. Debe ser distinto en cada página. -->
+    <title>Nosotros | Yamat Tech</title>
+    <!-- Descripción que muestran los buscadores como Google (SEO). -->
+    <meta name="description"
+          content="Conozca quiénes somos, nuestra misión, visión y equipo en Yamat Tech.">
+    <!-- Ícono de la pestaña: usa el logo de la empresa (img/logo.jpg). -->
+    <link rel="icon" type="image/jpeg" href="img/logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Tipografías de Google Fonts: Bricolage Grotesque (títulos) y Public Sans (texto). -->
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&amp;family=Public+Sans:wght@400;600&amp;display=swap"
+          rel="stylesheet">
+    <!-- Bootstrap 5: framework de estilos (grilla, menú, tarjetas, carousel y modal). -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <!--
+      Estilos propios de Yamat Tech. Van después de Bootstrap para personalizarlo (colores en la
+      sección 1 del archivo).
+    -->
+    <link href="css/styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+    <!-- ENCABEZADO: barra de navegación fija arriba (igual en las 4 páginas). -->
+    <header>
+      <nav class="navbar navbar-expand-md fixed-top ym-nav" aria-label="Principal">
+        <div class="container">
+          <!-- Logo y nombre de la empresa; lleva al inicio. -->
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="img/logo.jpg"
+                 alt="Logo de Yamat Tech"
+                 width="40"
+                 height="40"
+                 class="rounded-circle">
+            <span>Yamat Tech</span>
+          </a>
+          <button class="navbar-toggler"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#menu"
+                  aria-controls="menu"
+                  aria-expanded="false"
+                  aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menu">
+            <!-- Enlaces del menú. La clase "active" (y aria-current) marca la página actual. -->
+            <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Inicio</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="nosotros.html" aria-current="page">Nosotros</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="servicios.html">Servicios</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contacto.html">Contacto</a>
+              </li>
+              <li class="nav-item">
+                <!--
+                  Botón de modo claro/oscuro. Lo controla js/main.js y recuerda la elección del
+                  visitante.
+                -->
+                <button class="btn btn-sm btn-outline-secondary"
+                        type="button"
+                        id="tema"
+                        aria-label="Cambiar entre modo claro y oscuro">Modo claro</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="contenido">
+      <!-- Encabezado de la página con el <h1>. -->
+      <section class="page-head">
+        <div class="container">
+          <h1>Nosotros</h1>
+          <p class="lead">Una empresa de desarrollo web de Santa Cruz de la Sierra, fundada por dos
+            estudiantes de Ingeniería en Sistemas.</p>
+        </div>
+      </section>
+      <div class="py-5">
+        <div class="container">
+          <div class="row gy-4 gx-lg-5">
+            <article class="col-lg-6">
+              <!-- Texto de presentación de la empresa (columna izquierda). -->
+              <h2>Quiénes somos</h2>
+              <p>Yamat Tech (YM Tech) fue fundada por Hassan Dominguez Pelegrino e Iván Matareco
+                Ugarte. Diseñamos y desarrollamos sitios web a medida para negocios, emprendimientos
+                y organizaciones de cualquier rubro.</p>
+              <p>Trabajamos con estándares W3C, accesibilidad WCAG 2.2 y diseño pensado en las
+                preguntas reales de los clientes, en cualquier dispositivo.</p>
+            </article>
+            <!-- Misión y visión (columna derecha). -->
+            <aside class="col-lg-6">
+              <div class="ym-card mb-4">
+                <h2 class="h4">Misión</h2>
+                <p class="mb-0">Dar a negocios y organizaciones de todo tipo una presencia digital
+                  clara, rápida y confiable, a un costo accesible.</p>
+              </div>
+              <div class="ym-card">
+                <h2 class="h4">Visión</h2>
+                <p class="mb-0">Ser el aliado web de referencia de los negocios y emprendimientos de
+                  Santa Cruz.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <section class="py-5 ym-alt">
+        <div class="container">
+          <!--
+            EQUIPO: una tarjeta por integrante con foto (img/), nombre, cargo y datos. Para
+            agregar a alguien, copiar un <article>.
+          -->
+          <h2 class="mb-4">Equipo</h2>
+          <div class="row g-4">
+            <article class="col-md-6">
+              <div class="ym-card h-100 equipo">
+                <!-- Foto del integrante: cambiar src y alt (Hassan usa img/hassan.jpg). -->
+                <img class="foto-equipo"
+                     src="img/hassan.jpg"
+                     width="112"
+                     height="150"
+                     alt="Hassan Dominguez Pelegrino, CEO de Yamat Tech">
+                <div>
+                  <h3 class="h5">Hassan Dominguez Pelegrino</h3>
+                  <p class="text-secondary">CEO · Director Ejecutivo</p>
+                  <ul class="mb-0">
+                    <li>Dirige la empresa y define la estrategia</li>
+                    <li>Atiende a los clientes y prepara las propuestas</li>
+                    <li>Diseña y desarrolla los sitios web</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article class="col-md-6">
+              <div class="ym-card h-100 equipo">
+                <!-- Foto de Iván (img/ivan.jpg). -->
+                <img class="foto-equipo"
+                     src="img/ivan.jpg"
+                     width="112"
+                     height="150"
+                     alt="Iván Matareco Ugarte, COO de Yamat Tech">
+                <div>
+                  <h3 class="h5">Iván Matareco Ugarte</h3>
+                  <p class="text-secondary">COO · Director de Operaciones</p>
+                  <ul class="mb-0">
+                    <li>Coordina la operación del día a día</li>
+                    <li>Planifica plazos y entregas de cada proyecto</li>
+                    <li>Controla la calidad: validación W3C y pruebas en distintos dispositivos</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- PIE DE PÁGINA (igual en las 4 páginas). El año (©) está escrito directamente: cambiarlo a mano. -->
+    <footer class="ym-footer py-4">
+      <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+        <p class="mb-0">&copy; 2026 Yamat Tech (YM Tech). Soluciones web a medida · Santa Cruz de la
+          Sierra, Bolivia.</p>
+        <p class="mb-0">Aportamos al ODS 8: trabajo decente y crecimiento económico.</p>
+      </div>
+    </footer>
+    <!--
+      SCRIPTS: Bootstrap (menú, carousel y modales) y luego el JavaScript propio de Yamat Tech.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript propio: modo oscuro, formulario de contacto y detalle de servicios. -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
